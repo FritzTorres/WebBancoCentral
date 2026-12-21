@@ -2,8 +2,6 @@ using Microsoft.EntityFrameworkCore;
 using BancoCentralWeb.Data;
 using BancoCentralWeb.Data.Repositories;
 using BancoCentralWeb.Services;
-using System.IO;
-using Microsoft.AspNetCore.DataProtection;
 using BancoCentralWeb.Filters;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,11 +26,6 @@ builder.Services.AddHttpClient();
 // Configurar Entity Framework Core y base de datos
 builder.Services.AddDbContext<ApplicationDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
-
-// Configurar Data Protection para persistir claves (comentado temporalmente si hay problemas)
-// builder.Services.AddDataProtection()
-//     .PersistKeysToFileSystem(new DirectoryInfo("DataProtection-Keys"))
-//     .SetApplicationName("BancoCentralWeb");
 
 // Registrar repositorios
 builder.Services.AddScoped<IUnitOfWork, UnitOfWork>();
